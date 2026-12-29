@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>STL WORLD — Free 3D models</title>
+<style>
+:root{--bg:#101820;--panel:#192630;--panel2:#22323e;--text:#f4f7f8;--muted:#a9b8c2;--lime:#b7f36b;--line:#31434f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101820ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:12px;background:var(--lime);color:#101820;display:grid;place-items:center;font-size:23px}
+.brand small{display:block;color:var(--lime);font-size:9px;letter-spacing:.14em}.navlinks{display:flex;gap:8px;align-items:center}
+button{border:0;border-radius:11px;padding:10px 15px;background:var(--lime);color:#101820;font-weight:750;cursor:pointer;font:inherit;font-weight:750}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.lang{min-width:54px}.hero{padding:52px 0 32px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.05em;margin:12px 0 18px}.hero p{color:var(--muted);max-width:590px;font-size:17px}
+.hero-card{background:linear-gradient(145deg,#263b47,#17242d);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-card .cube{font-size:74px;text-align:center;filter:drop-shadow(0 12px 12px #0008)}
+.searchrow{display:flex;gap:10px;margin:12px 0 25px}.searchrow input{flex:1}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#15232c;color:var(--text);padding:13px 14px;border-radius:11px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--lime)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:25px 0 14px}.sectionhead h2{margin:0;font-size:23px}
+.muted{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}
+.chip{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:8px 13px;border-radius:99px;cursor:pointer}
+.chip.active{background:var(--lime);color:#101820;border-color:var(--lime);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding-bottom:45px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:185px;background:radial-gradient(circle at 50% 40%,#3b5664,#1a2933 70%);display:grid;place-items:center;font-size:66px;position:relative}
+.thumb span{filter:drop-shadow(0 9px 7px #0008)}.tag{position:absolute;top:12px;left:12px;background:#101820dd;color:var(--lime);padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.cardbody{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}.cardbody h3{margin:0;font-size:17px}.meta{font-size:12px;color:var(--muted)}
+.cardactions{display:flex;gap:8px;margin-top:auto;padding-top:8px}.cardactions button{flex:1}.heart{width:42px;flex:0 0 42px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+.uploadbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin:8px 0 48px}
+.uploadgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.uploadgrid .wide{grid-column:1/-1}
+.filelabel{display:block;border:1px dashed #607783;padding:16px;border-radius:12px;color:var(--muted);cursor:pointer}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:18px;z-index:10}.modal.open{display:grid}.dialog{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.dialoghead{display:flex;justify-content:space-between;gap:12px}.dialog h2{margin:0}.notice{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-card{min-height:150px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:0 15px}.grid{gap:10px}.thumb{height:140px;font-size:52px}.cardbody{padding:11px}.cardbody h3{font-size:14px}.cardactions button{padding:9px 7px;font-size:12px}.nav{height:66px}}
+</style></head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><div class="logo">⬡</div><div>STL WORLD<small>YOUR 3D PRINTING COMMUNITY</small></div></div>
+ <div class="navlinks"><button class="secondary" id="accountBtn">Entrar</button><button class="secondary" id="favoritesNav">♡ Favoritos</button><button id="uploadNav">＋ Subir modelo</button><button class="secondary lang" id="langBtn" aria-label="Change language">EN</button></div>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <div><div class="eyebrow" data-i18n="eyebrow">Biblioteca 3D gratuita</div><h1 data-i18n="heroTitle">Imagina.<br>Descarga. Imprime.</h1><p data-i18n="heroText">Descubre diseños para tu impresora 3D, guarda tus favoritos y comparte tus propias creaciones con la comunidad.</p><button id="exploreBtn" data-i18n="explore">Explorar modelos ↓</button></div>
+  <div class="hero-card"><div class="eyebrow" data-i18n="makers">Hecho para makers</div><div class="cube">🧊</div><div><strong data-i18n="heroCardTitle">Un universo de ideas imprimibles.</strong><div class="muted" style="font-size:12px" data-i18n="heroCardSub">Modelos STL · Comunidad · Descargas</div></div></div>
+ </section>
+ <div class="searchrow"><input id="search" data-i18n-placeholder="search" placeholder="Buscar modelos, categorías o etiquetas…"><button class="secondary" id="clearSearch" data-i18n="clear">Limpiar</button></div>
+ <div class="sectionhead"><div><div class="eyebrow" data-i18n="catalog">Catálogo</div><h2 id="catalogTitle" data-i18n="featured">Modelos destacados</h2></div><span class="muted" id="count"></span></div>
+ <div class="filters" id="filters"></div><section class="grid" id="catalog"></section>
+ <section class="uploadbox" id="uploadSection">
+  <div class="eyebrow" data-i18n="community">Comparte con la comunidad</div><h2 style="margin:5px 0" data-i18n="publishTitle">Publica tu modelo 3D</h2><p class="muted" data-i18n="publishText">Sube tu archivo STL a la nube. Quedará pendiente de revisión antes de aparecer en el catálogo.</p>
+  <form id="uploadForm" class="uploadgrid">
+   <input id="modelName" required maxlength="70" data-i18n-placeholder="modelName" placeholder="Nombre del modelo">
+   <select id="modelCategory"><option value="Accessories">Accesorios</option><option value="Figures">Figuras</option><option value="Home">Hogar</option><option value="Gaming">Gaming</option><option value="Automotive">Automoción</option><option value="Tools">Herramientas</option></select>
+   <select id="modelLicense" required aria-label="Licencia"><option value="CC0">CC0 — Dominio público</option><option value="CC BY 4.0">CC BY 4.0 — Atribución</option><option value="CC BY-SA 4.0">CC BY-SA 4.0 — Compartir igual</option><option value="CC BY-NC 4.0">CC BY-NC 4.0 — No comercial</option><option value="All rights reserved">Todos los derechos reservados</option></select>
+   <input id="modelDescription" class="wide" maxlength="180" data-i18n-placeholder="description" placeholder="Descripción breve (opcional)">
+   <label class="filelabel wide">📦 <span data-i18n="chooseFile">Seleccionar archivo STL</span><input id="stlFile" type="file" accept=".stl,model/stl" required style="display:none"></label>
+   <label class="muted wide" style="font-size:12px"><input type="checkbox" id="rights" required style="width:auto"> <span data-i18n="rights">Confirmo que tengo derecho a compartir este diseño y que su licencia permite esta publicación.</span></label>
+   <button class="wide" type="submit" data-i18n="publish">Publicar modelo</button>
+  </form>
+  <p class="notice" data-i18n="localNotice">Los archivos se guardan en Supabase. Las publicaciones nuevas quedan pendientes de revisión.</p>
+ </section>
+</main><footer><div class="wrap" data-i18n="footer">© 2026 STL WORLD · Prototipo bilingüe. Respeta las licencias y derechos de cada diseño.</div></footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Modelo</h2><button class="secondary" id="closeModal">✕</button></div><p class="muted" id="modalDesc"></p><div class="meta" id="modalMeta"></div><div style="display:flex;gap:9px;margin-top:20px"><button id="downloadBtn" data-i18n="download">Descargar STL</button><button class="secondary" id="modalFavorite">♡ Guardar</button></div><p class="notice" data-i18n="printNotice">Comprueba siempre el tamaño, la orientación y la resistencia antes de imprimir.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://czlebissngcjffyunhkg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_vupB7XHGcswW43egAdnxgA_ROajsHy6";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null;
+const T={
+es:{eyebrow:"Biblioteca 3D gratuita",heroTitle:"Imagina.<br>Descarga. Imprime.",heroText:"Descubre diseños para tu impresora 3D, guarda tus favoritos y comparte tus propias creaciones con la comunidad.",explore:"Explorar modelos ↓",makers:"Hecho para makers",heroCardTitle:"Un universo de ideas imprimibles.",heroCardSub:"Modelos STL · Comunidad · Descargas",search:"Buscar modelos, categorías o etiquetas…",clear:"Limpiar",catalog:"Catálogo",featured:"Modelos destacados",favorites:"♡ Favoritos",myFavorites:"Mis favoritos",allCatalog:"Ver catálogo",community:"Comparte con la comunidad",publishTitle:"Publica tu modelo 3D",publishText:"Sube tu archivo STL a la nube. Quedará pendiente de revisión antes de aparecer en el catálogo.",modelName:"Nombre del modelo",description:"Descripción breve (opcional)",chooseFile:"Seleccionar archivo STL",rights:"Confirmo que tengo derecho a compartir este diseño y que su licencia permite esta publicación.",publish:"Publicar modelo",localNotice:"Los archivos se guardan en Supabase. Las publicaciones nuevas quedan pendientes de revisión.",footer:"© 2026 STL WORLD · Prototipo bilingüe. Respeta las licencias y derechos de cada diseño.",download:"Descargar STL",printNotice:"Comprueba siempre el tamaño, la orientación y la resistencia antes de imprimir.",view:"Ver modelo",free:"STL disponible",demo:"Concepto",noFile:"Archivo STL no disponible",empty:"No hay modelos que coincidan. Prueba otra búsqueda o categoría.",added:"Modelo enviado a Supabase y pendiente de revisión.",badFile:"Selecciona un archivo con extensión .stl",saved:"♥ Guardado",save:"♡ Guardar",searchTitle:"Modelos destacados",categories:{All:"Todos",Figures:"Figuras",Home:"Hogar",Gaming:"Gaming",Accessories:"Accesorios",Automotive:"Automoción",Tools:"Herramientas"}},
+en:{eyebrow:"Free 3D library",heroTitle:"Imagine.<br>Download. Print.",heroText:"Discover designs for your 3D printer, save your favourites and share your own creations with the community.",explore:"Explore models ↓",makers:"Made for makers",heroCardTitle:"A universe of printable ideas.",heroCardSub:"STL models · Community · Downloads",search:"Search models, categories or tags…",clear:"Clear",catalog:"Catalogue",featured:"Featured models",favorites:"♡ Favourites",myFavorites:"My favourites",allCatalog:"Browse catalogue",community:"Share with the community",publishTitle:"Publish your 3D model",publishText:"Upload your STL file to the cloud. It will be reviewed before appearing in the catalogue.",modelName:"Model name",description:"Short description (optional)",chooseFile:"Choose STL file",rights:"I confirm I have the right to share this design and its licence allows this publication.",publish:"Publish model",localNotice:"Files are stored in Supabase. New submissions remain pending review.",footer:"© 2026 STL WORLD · Bilingual prototype. Respect each design's licences and rights.",download:"Download STL",printNotice:"Always check size, orientation and strength before printing.",view:"View model",free:"STL available",demo:"Concept",noFile:"STL file unavailable",empty:"No matching models. Try another search or category.",added:"Model sent to Supabase and awaiting review.",badFile:"Please select a file with the .stl extension",saved:"♥ Saved",save:"♡ Save",searchTitle:"Featured models",categories:{All:"All",Figures:"Figures",Home:"Home",Gaming:"Gaming",Accessories:"Accessories",Automotive:"Automotive",Tools:"Tools"}}
+};
+const seed=[
+{id:"dragon",name:{es:"Dragón articulado",en:"Articulated dragon"},category:"Figures",description:{es:"Criatura articulada decorativa. Modelo de muestra para enseñar el catálogo.",en:"Decorative articulated creature. Sample item for the catalogue."},emoji:"🐉"},
+{id:"desk",name:{es:"Organizador de escritorio",en:"Desk organiser"},category:"Home",description:{es:"Organizador modular para bolígrafos y pequeños accesorios.",en:"Modular organiser for pens and small accessories."},emoji:"🗂️"},
+{id:"controller",name:{es:"Soporte mando PS4",en:"PS4 controller stand"},category:"Gaming",description:{es:"Soporte de sobremesa para un mando de videojuegos.",en:"Desktop stand for a game controller."},emoji:"🎮"},
+{id:"headphones",name:{es:"Soporte auriculares",en:"Headphone stand"},category:"Accessories",description:{es:"Soporte minimalista para auriculares.",en:"Minimalist headphone stand."},emoji:"🎧"},
+{id:"planter",name:{es:"Maceta geométrica",en:"Geometric planter"},category:"Home",description:{es:"Maceta decorativa de líneas geométricas.",en:"Decorative planter with geometric lines."},emoji:"🪴"},
+{id:"car",name:{es:"Accesorio automoción",en:"Automotive accessory"},category:"Automotive",description:{es:"Concepto de accesorio para el interior del vehículo.",en:"Concept accessory for a vehicle interior."},emoji:"🚗"}
+];
+let lang=localStorage.getItem("stlw-lang")||"es",models=[...seed],favorites=new Set(JSON.parse(localStorage.getItem("stlw-favs")||"[]")),activeCategory="All",onlyFavorites=false,selected=null;
+const $=id=>document.getElementById(id), tr=k=>T[lang][k];
+function modelText(m,k){let v=m[k];return typeof v==="object"?(v[lang]||v.es):v}
+function categories(){return Object.keys(T[lang].categories)}
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;el.innerHTML=tr(k)});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));
+ $("langBtn").textContent=lang==="es"?"EN":"ES";
+ $("favoritesNav").textContent=onlyFavorites?tr("allCatalog"):tr("favorites");
+ $("modelCategory").innerHTML=["Accessories","Figures","Home","Gaming","Automotive","Tools"].map(c=>`<option value="${c}">${T[lang].categories[c]||c}</option>`).join("");
+ render();
+}
+function renderFilters(){$("filters").innerHTML=categories().map(c=>`<button class="chip ${activeCategory===c?"active":""}" data-cat="${c}">${T[lang].categories[c]}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;render()})}
+function render(){
+ renderFilters();let q=$("search").value.toLowerCase().trim();
+ let list=models.filter(m=>(activeCategory==="All"||m.category===activeCategory)&&(!onlyFavorites||favorites.has(m.id))&&(`${modelText(m,"name")} ${T[lang].categories[m.category]||m.category} ${modelText(m,"description")}`.toLowerCase().includes(q)));
+ $("catalogTitle").textContent=onlyFavorites?tr("myFavorites"):tr("featured");$("count").textContent=`${list.length}`;
+ $("catalog").innerHTML=list.length?list.map(m=>`<article class="card"><div class="thumb"><span>${m.emoji||"📦"}</span><b class="tag">${(m.file||m.file_path)?tr("free"):tr("demo")}</b></div><div class="cardbody"><h3>${esc(modelText(m,"name"))}</h3><div class="meta">${esc(T[lang].categories[m.category]||m.category)} · ${m.file?size(m.file.size):(m.file_path?"STL":tr("noFile"))}</div><div class="muted" style="font-size:13px">${esc(modelText(m,"description")||"")}</div><div class="cardactions"><button data-open="${m.id}" ${(m.file||m.file_path)?"":"class='secondary'"}>${tr("view")}</button><button class="heart" data-fav="${m.id}">${favorites.has(m.id)?"♥":"♡"}</button></div></div></article>`).join(""):`<div class="empty">${tr("empty")}</div>`;
+ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openModel(b.dataset.open));
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.fav));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function size(n){return n<1048576?`${(n/1024).toFixed(0)} KB`:`${(n/1048576).toFixed(1)} MB`}
+async function toggleFavorite(id){
+ const wasSaved=favorites.has(id);
+ if(currentUser && !String(id).startsWith("local-") && !seed.some(m=>m.id===id)){
+  const action=wasSaved?sb.from("favorites").delete().eq("user_id",currentUser.id).eq("model_id",id):sb.from("favorites").insert({user_id:currentUser.id,model_id:id});
+  const {error}=await action;if(error){alert(error.message);return;}
+ } else if(!currentUser && !String(id).startsWith("local-") && !seed.some(m=>m.id===id)) { alert(lang==="es"?"Inicia sesión para guardar favoritos en la nube.":"Sign in to save cloud favourites.");return; }
+ wasSaved?favorites.delete(id):favorites.add(id);localStorage.setItem("stlw-favs",JSON.stringify([...favorites]));render();if(selected)updateModal()
+}
+function openModel(id){selected=models.find(m=>m.id===id);if(!selected)return;updateModal();$("modal").classList.add("open")}
+function updateModal(){$("modalTitle").textContent=modelText(selected,"name");$("modalDesc").textContent=modelText(selected,"description")||"";$("modalMeta").textContent=`${T[lang].categories[selected.category]||selected.category} · ${selected.file?size(selected.file.size):(selected.file_path?"STL":"Concepto")}`;$("downloadBtn").disabled=!(selected.file||selected.file_path);$("downloadBtn").textContent=(selected.file||selected.file_path)?tr("download"):tr("noFile");$("modalFavorite").textContent=favorites.has(selected.id)?tr("saved"):tr("save")}
+$("modalFavorite").onclick=()=>toggleFavorite(selected.id);
+$("downloadBtn").onclick=async()=>{
+ if(!selected)return;
+ if(selected.file){let url=URL.createObjectURL(selected.file),a=document.createElement("a");a.href=url;a.download=selected.filename||"model.stl";a.click();URL.revokeObjectURL(url);return;}
+ if(selected.file_path){if(!currentUser){alert(lang==="es"?"Inicia sesión para descargar modelos de la biblioteca.":"Sign in to download models from the library.");return;}const {data,error}=await sb.storage.from("stl-models").createSignedUrl(selected.file_path,60);if(error){alert(error.message);return;}window.location.href=data.signedUrl;}
+};
+$("closeModal").onclick=()=>$("modal").classList.remove("open");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+$("langBtn").onclick=()=>{lang=lang==="es"?"en":"es";localStorage.setItem("stlw-lang",lang);applyLanguage()};
+$("search").oninput=render;$("clearSearch").onclick=()=>{$("search").value="";render()};
+$("favoritesNav").onclick=()=>{onlyFavorites=!onlyFavorites;applyLanguage();$("catalogTitle").scrollIntoView({behavior:"smooth"})};
+$("uploadNav").onclick=()=>$("uploadSection").scrollIntoView({behavior:"smooth"});
+$("exploreBtn").onclick=()=>$("catalogTitle").scrollIntoView({behavior:"smooth"});
+$("stlFile").onchange=()=>{let f=$("stlFile").files[0];document.querySelector(".filelabel span").textContent=f?f.name:tr("chooseFile")};
+$("uploadForm").onsubmit=async e=>{e.preventDefault();let file=$("stlFile").files[0];if(!file)return;if(!file.name.toLowerCase().endsWith(".stl")){alert(tr("badFile"));return}if(!currentUser){alert(lang==="es"?"Primero inicia sesión con el botón Entrar.":"Please sign in first.");return;}if(file.size>50*1024*1024){alert(lang==="es"?"El archivo supera el límite provisional de 50 MB.":"File exceeds the temporary 50 MB limit.");return;}
+ let name=$("modelName").value.trim(),desc=$("modelDescription").value.trim(),cat=$("modelCategory").value,license=$("modelLicense").value,path=currentUser.id+"/"+crypto.randomUUID()+".stl";
+ const {error:upErr}=await sb.storage.from("stl-models").upload(path,file,{contentType:"model/stl",upsert:false});if(upErr){alert(upErr.message);return;}
+ const {error:dbErr}=await sb.from("models").insert({owner_id:currentUser.id,title:name,description:desc,category:cat,language:lang,file_path:path,file_size:file.size,license:license,status:"pending"});
+ if(dbErr){await sb.storage.from("stl-models").remove([path]);alert(dbErr.message);return;}
+ e.target.reset();document.querySelector(".filelabel span").textContent=tr("chooseFile");alert(lang==="es"?"Modelo enviado para revisión. No aparecerá públicamente hasta que un administrador lo apruebe.":"Model submitted for review. It will not be public until an administrator approves it.");
+};
+async function refreshCloud(){
+ const {data:{session}}=await sb.auth.getSession();currentUser=session?.user||null;$("accountBtn").textContent=currentUser?(currentUser.email||"Cuenta"): (lang==="es"?"Entrar":"Sign in");
+ const {data:rows,error}=await sb.from("models").select("id,title,description,category,file_path,file_size,created_at").eq("status","published").order("created_at",{ascending:false});
+ if(error){console.warn("Supabase models:",error.message);return;}
+ const remote=(rows||[]).map(r=>({id:r.id,name:r.title,description:r.description,category:r.category,emoji:"📦",file_path:r.file_path,remote:true}));
+ models=[...remote,...seed];
+ if(currentUser){const {data:favs}=await sb.from("favorites").select("model_id");favorites=new Set([...(favs||[]).map(x=>x.model_id),...JSON.parse(localStorage.getItem("stlw-favs")||"[]")]);}
+ render();
+}
+$("accountBtn").onclick=async()=>{
+ if(currentUser){if(confirm(lang==="es"?"¿Quieres cerrar sesión?":"Sign out?")){await sb.auth.signOut();currentUser=null;refreshCloud();}return;}
+ const email=prompt(lang==="es"?"Introduce tu correo electrónico:":"Enter your email:");if(!email)return;
+ const password=prompt(lang==="es"?"Introduce una contraseña (mínimo 6 caracteres):":"Enter a password (at least 6 characters):");if(!password)return;
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ if(error){const create=confirm(lang==="es"?"No se ha podido iniciar sesión. ¿Quieres crear una cuenta con este correo y contraseña?":"Sign-in failed. Create an account with this email and password?");if(!create)return;const {error:signErr}=await sb.auth.signUp({email,password});if(signErr){alert(signErr.message);return;}alert(lang==="es"?"Cuenta creada. Si Supabase solicita confirmar el correo, revisa tu bandeja de entrada antes de entrar.":"Account created. If email confirmation is enabled, check your inbox before signing in.");return;}
+ currentUser=data.user;refreshCloud();
+};
+sb.auth.onAuthStateChange(()=>{setTimeout(refreshCloud,0)});
+applyLanguage();refreshCloud();
+</script></body></html>
